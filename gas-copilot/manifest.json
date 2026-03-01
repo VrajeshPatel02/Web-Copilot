@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "GAS Copilot — Multi-Model AI",
+  "version": "1.0.0",
+  "description": "A powerful multi-model AI Copilot for Google Apps Script. Switch between Claude, GPT-4, and Gemini.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://script.google.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://script.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GAS Copilot Settings"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

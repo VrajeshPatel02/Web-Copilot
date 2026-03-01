@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAS Copilot — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0D0D0F;
+      --surface: #141416;
+      --surface2: #1C1C20;
+      --border: #2A2A30;
+      --text: #E8E8F0;
+      --muted: #6B6B80;
+      --accent: #7C6AF7;
+      --accent2: #F7916A;
+      --success: #4ADE80;
+      --error: #F87171;
+      --ant: #D97706;
+      --oai: #10A37F;
+      --ggl: #4285F4;
+    }
+
+    body {
+      width: 360px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 200px;
+    }
+
+    .header {
+      padding: 20px 20px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .logo-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .logo-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .content { padding: 16px 20px 20px; }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .api-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+    .api-card:hover { border-color: var(--card-color, var(--accent)); }
+
+    .api-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .api-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--card-color, var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: white;
+    }
+    .api-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .api-model {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .api-status {
+      margin-left: auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+    .api-status.set { background: var(--success); box-shadow: 0 0 6px var(--success); }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .key-input {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 9px 36px 9px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .key-input:focus { border-color: var(--card-color, var(--accent)); }
+    .key-input::placeholder { color: var(--muted); }
+
+    .toggle-vis {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px;
+      transition: color 0.15s;
+    }
+    .toggle-vis:hover { color: var(--text); }
+
+    .save-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--accent), #5B4FE8);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: all 0.2s;
+    }
+    .save-btn:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(124,106,247,0.4); }
+    .save-btn:active { transform: translateY(0); }
+
+    .status-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+    .status-bar.success { display: block; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); color: var(--success); }
+    .status-bar.error { display: block; background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); color: var(--error); }
+
+    .footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-note {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .footer-link {
+      font-size: 10px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <div class="logo-title">GAS Copilot</div>
+        <div class="logo-sub">API Key Settings</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-title">Configure Models</div>
+
+    <!-- Anthropic / Claude -->
+    <div class="api-card" style="--card-color: #D97706">
+      <div class="api-card-header">
+        <div class="api-badge" style="background:#D97706">C</div>
+        <div>
+          <div class="api-name">Anthropic</div>
+          <div class="api-model">claude-sonnet-4-6</div>
+        </div>
+        <div class="api-status" id="status-anthropic"></div>
+      </div>
+      <div class="input-wrapper">
+        <input class="key-input" type="password" id="anthropic-key" placeholder="sk-ant-api03-...">
+        <button class="toggle-vis" data-target="anthropic-key">👁</button>
+      </div>
+    </div>
+
+    <!-- OpenAI / GPT-4 -->
+    <div class="api-card" style="--card-color: #10A37F">
+      <div class="api-card-header">
+        <div class="api-badge" style="background:#10A37F">G</div>
+        <div>
+          <div class="api-name">OpenAI</div>
+          <div class="api-model">gpt-4o</div>
+        </div>
+        <div class="api-status" id="status-openai"></div>
+      </div>
+      <div class="input-wrapper">
+        <input class="key-input" type="password" id="openai-key" placeholder="sk-...">
+        <button class="toggle-vis" data-target="openai-key">👁</button>
+      </div>
+    </div>
+
+    <!-- Google / Gemini -->
+    <div class="api-card" style="--card-color: #4285F4">
+      <div class="api-card-header">
+        <div class="api-badge" style="background:#4285F4">✦</div>
+        <div>
+          <div class="api-name">Google</div>
+          <div class="api-model">gemini-1.5-pro</div>
+        </div>
+        <div class="api-status" id="status-gemini"></div>
+      </div>
+      <div class="input-wrapper">
+        <input class="key-input" type="password" id="gemini-key" placeholder="AIzaSy...">
+        <button class="toggle-vis" data-target="gemini-key">👁</button>
+      </div>
+    </div>
+
+    <button class="save-btn" id="save-btn">💾 Save API Keys</button>
+    <div class="status-bar" id="status-bar"></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-note">Keys stored locally in Chrome.<br>Never sent to any third-party server.</div>
+    <a class="footer-link" href="https://docs.anthropic.com" target="_blank">Get Keys →</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
